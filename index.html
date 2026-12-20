@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aplikasi daftar keinginan sederhana untuk mencatat dan menyelesaikan tugas.">
+  <title>Daftar Keinginanku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="aplikasi">
+    <header class="kepala">
+      <h1>Daftar Keinginanku 🎀</h1>
+      <p>Catat semua yang mau dikerjakan, lalu centang kalau sudah beres yaa &gt;&lt;</p>
+    </header>
+
+    <form id="formTugas" class="form-tambah" autocomplete="off">
+      <label class="sr-only" for="inputJudul">Nama tugas</label>
+      <input id="inputJudul" type="text" maxlength="80" placeholder="Hari ini mau ngerjain apa?" required>
+      <label class="sr-only" for="inputTanggal">Tanggal tenggat</label>
+      <input id="inputTanggal" type="date">
+      <button class="tombol" type="submit">Tambah ✨</button>
+    </form>
+
+    <section class="ringkasan">
+      <p id="teksRingkasan" aria-live="polite"></p>
+      <div class="bar" aria-hidden="true"><div class="bar-isi" id="barIsi"></div></div>
+    </section>
+
+    <div class="filter-baris" role="group" aria-label="Filter tugas">
+      <button class="filter aktif" data-filter="semua">Semua</button>
+      <button class="filter" data-filter="belum">Belum</button>
+      <button class="filter" data-filter="selesai">Selesai</button>
+    </div>
+
+    <ul id="daftarTugas" class="daftar"></ul>
+    <p id="pesanKosong" class="kosong" hidden></p>
+
+    <button id="hapusSelesai" class="tombol putih" type="button">Hapus yang sudah selesai</button>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/tampilan.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
